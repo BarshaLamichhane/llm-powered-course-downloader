@@ -1,0 +1,4 @@
+selenium
+google-generativeai
+python-dotenv
+pyyaml

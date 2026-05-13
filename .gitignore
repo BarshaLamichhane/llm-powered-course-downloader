@@ -1,0 +1,48 @@
+# Virtual Environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+
+
+# Environment variables
+.env
+
+# macOS files
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Downloaded course materials
+Downloads/
+Pre-recorded_A1/
+Pre-recorded_A2/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Selenium / Chrome temporary downloads
+*.crdownload
+
+# Build files
+dist/
+build/
+
+# IDE settings
+.idea/
+
+# YAML cache
+*.yaml.bak
+

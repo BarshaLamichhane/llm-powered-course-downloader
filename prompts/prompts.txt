@@ -1,0 +1,15 @@
+prompt1 = f"""
+        Extract the French course level and product ID (PID) from this request: "{user_input}"
+        Return JSON only with keys: "level" and "pid".
+        If a value is missing, use null.
+        """
+        
+prompt2 = f"""
+    Analyze this request: "{user_input}"
+    Return JSON only with these keys:
+    - "action": set to "download" if they want to get something, or "skip" if they say 'don't', 'stop', or 'cancel'.
+    - "level": the French level (e.g. "A1").
+    - "pid": the product ID.
+    
+    Example: "Don't download A1 for 502" -> {{"action": "skip", "level": "A1", "pid": "502"}}
+    """

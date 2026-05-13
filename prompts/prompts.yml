@@ -1,0 +1,34 @@
+prompt1: |
+        Extract the French course level and product ID (PID) from this request: "{user_input}"
+        Return JSON only with keys: "level" and "pid".
+        If a value is missing, use null.
+        
+prompt2 : |
+    Analyze this request: "{user_input}"
+    Return JSON only with these keys:
+    - "action": set to "download" if they want to get something, or "skip" if they say 'don't', 'stop', or 'cancel'.
+    - "level": the French level (e.g. "A1").
+    - "pid": the product ID.
+    
+    Example: "Don't download A1 for 502" -> {{"action": "skip", "level": "A1", "pid": "502"}}
+    If a value is missing, use null.
+
+    """
+prompt3 : |
+    Analyze this request: "{user_input}"
+
+    VALIDATION RULES:
+    - Level A1 must have PID: 11
+    - Level A2 must have PID: 14.
+    
+
+    DIRECTIONS:
+    1. If the user wants to download something, they must specify both a valid level and a valid PID.
+    2. If the user says 'don't', 'stop', or 'cancel' or 'skip', they want to skip downloading, regardless of the level or PID.
+    1. Extract the "level" and "pid" from the user input.
+    2. Check if the PID is valid for that specific level based on the rules above.
+    3. Return JSON only with these keys:
+      - "action": set to "download" ONLY if the PID matches the Level. Otherwise, set to "skip".
+      - "level": the extracted level.
+      - "pid": the extracted pid.
+      - "reason": if skipping, provide a short explanation (e.g., "PID 11 is not valid for A2").But do not write expected output.
